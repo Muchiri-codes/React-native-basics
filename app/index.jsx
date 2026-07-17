@@ -1,10 +1,15 @@
 import { Link } from 'expo-router';
 import Logo from '../assets/images/splash-icon.png'
-import { StyleSheet, Text, View, Image } from 'react-native';
+import { StyleSheet, Text, View, Image, useColorScheme } from 'react-native';
+import { Colors } from '../constants/colors';
+
+
 
 const Home = () => {
+  const colorScheme = useColorScheme()
+  const theme = Colors[colorScheme] ?? colorScheme.light
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, {backgroundColor:theme.background}]}>
       <Text style={styles.text}>Home</Text>
       <Text>This is my very first react native app </Text>
       <Image source={Logo} style= {styles.image}/>
