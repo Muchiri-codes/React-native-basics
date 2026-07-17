@@ -1,9 +1,9 @@
 export const Colors = {
   primary: "#6849a7",
   warning: "#cc475a",
-
+  
   dark: {
-    text: "Ad4d4d4",
+    text: "#d4d4d4",
     title: "#fff",
     background: "#252231",
     navBackground: "#201e2b",
@@ -13,11 +13,11 @@ export const Colors = {
   },
   light: {
     text: "#625f72",
-    title: "#281e2b",
-    background: "tebdfes",
-    navBackground: "#eRe7af",
+    title: "#201e2b",
+    background: "#e0dfe8",
+    navBackground: "#e8e7ef",
     iconColor: "#686477",
-    iconColorFocused: "#201a2b",
-    uiBackground: "itd6d5e1",
-  }
-};
+    iconColorFocused: "#201e2b",
+    uiBackground: "#d6d5e1",
+  },
+}

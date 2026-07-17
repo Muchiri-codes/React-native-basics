@@ -1,15 +1,22 @@
 import { StyleSheet, Text, View } from "react-native";
 import { Link } from "expo-router";
+import ThemedText from "../components/ThemedText";
+import ThemedView from "../components/ThemedView";
+import Spacer from "../components/Spacer";
+
 
 
 const About = () => {
   return (
-    <View style={styles.container}>
+    <ThemedView style={styles.container}>
       <Text style={styles.title}> This is my About page</Text>
 
-      <Text >About page describes what a person does</Text>
-      <Link href="/" style={styles.link}>Back to Home</Link>
-    </View>
+      <ThemedText >About page describes what a person does</ThemedText>
+      <Spacer />
+      <Link href="/" style={styles.link}>
+       <ThemedText>Back to Home</ThemedText>
+      </Link>
+    </ThemedView>
   )
 }
 

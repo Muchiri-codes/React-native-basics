@@ -1,33 +1,36 @@
-import { StyleSheet, Text, View } from "react-native";
-import { Link } from "expo-router";
+import { Link } from 'expo-router'
+import { View, Text, StyleSheet } from 'react-native'
+import ThemedText from "../components/ThemedText";
+import ThemedView from "../components/ThemedView";
+import Spacer from "../components/Spacer";
 
-
-const About = () => {
+const Contact = () => {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}> This is the CONTACT page</Text>
+    <ThemedView style={styles.container}>
+      <ThemedText title={true}>Contact Page</ThemedText>
 
-      <Text >The page shows you how to reach the proprietor</Text>
-      <Link href="/" style={styles.link}>Back to Home</Link>
-    </View>
+      <Link href="/" style={styles.link}>
+        <ThemedText> This is the Contact page</ThemedText>
+      </Link>
+    </ThemedView>
   )
 }
 
-export default About
+export default Contact
+
 const styles = StyleSheet.create({
   container: {
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: '#e0dfe8',
     flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center'
   },
   title: {
-    font: 'bold',
-    fontSize: 12,
-    padding:20,
+    fontWeight: 'bold',
+    fontSize: 18,
   },
-  link:{
-   marginVertical:10,
-   borderBottomWidth:1
+  link: {
+    marginVertical: 10,
+    borderBottomWidth: 1
   }
-},
-)
+})
