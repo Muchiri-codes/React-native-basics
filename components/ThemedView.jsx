@@ -1,12 +1,15 @@
-import { View, useColorScheme } from "react-native";
-import { Colors } from "../constants/colors";
+import { useColorScheme, View } from 'react-native'
+import { Colors } from '../constants/colors'
 
-const ThemedView = ({style, children, ...props})=>{
+const ThemedView = ({ style, ...props }) => {
   const colorScheme = useColorScheme()
   const theme = Colors[colorScheme] ?? Colors.light
-  return(
-    <View style = {[{backgroundColor: theme.background}, style]}  {...props} />
 
+  return (
+    <View 
+      style={[{ backgroundColor: theme.background }, style]}
+      {...props}
+    />
   )
 }
 
