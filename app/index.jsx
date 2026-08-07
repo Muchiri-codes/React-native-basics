@@ -1,28 +1,36 @@
-import { Image, StyleSheet, Text, View } from 'react-native'
+import { StyleSheet } from 'react-native'
 import { Link } from 'expo-router'
-import ThemedLogo from '../components/ThemedLogo'
-import ThemedView from '../components/ThemedView'
-import Spacer from '../components/Spacer'
-import ThemedText from '../components/ThemedText'
+import ThemedView from "../components/ThemedView"
+import ThemedText from "../components/ThemedText"
+import ThemedLogo from "../components/ThemedLogo"
+import Spacer from "../components/Spacer"
+import { Colors } from '../constants/colors'
 
 const Home = () => {
-
   return (
     <ThemedView style={styles.container}>
       <ThemedLogo />
-      <Spacer height={20} />
+      <Spacer />
+
       <ThemedText style={styles.title} title={true}>The Number 1</ThemedText>
 
-      <Spacer height={10} />
-      <ThemedText> Reading List App</ThemedText>
-      <Spacer />
+      <ThemedText style={{ marginTop: 10, marginBottom: 30 }}>
+        Reading List App
+      </ThemedText>
+
       <Link href="/login" style={styles.link}>
-        <ThemedText>Login Page</ThemedText>
+        <ThemedText>Login</ThemedText>
       </Link>
+
       <Link href="/register" style={styles.link}>
-        <ThemedText>register</ThemedText>
+        <ThemedText>Register</ThemedText>
       </Link>
-    </ThemedView >
+
+      <Link href="/profile" style={styles.link}>
+        <ThemedText>Profile</ThemedText>
+      </Link>
+
+    </ThemedView>
   )
 }
 
@@ -33,7 +41,6 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#e0dfe8'
   },
   img: {
     marginVertical: 20
@@ -45,5 +52,5 @@ const styles = StyleSheet.create({
   link: {
     marginVertical: 10,
     borderBottomWidth: 1
-  }
+  },
 })
