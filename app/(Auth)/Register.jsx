@@ -10,14 +10,14 @@ import { useState } from 'react'
 
 const Register = () => {
   const [email, setEmail] = useState('')
-  const [password, sePassword] = useState('')
+  const [password, setPassword] = useState('')
   const handleSubmit = () => {
     console.log('Register form submitted...', email, password)
   }
   return (
     //dismiss the keybaord when you press anywhere else on the screen
     <TouchableNativeFeedback onPress={Keyboard.dismiss}>
-      <ThemedView styles={styles.container}>
+      <ThemedView style={styles.container}>
         <Spacer />
         <ThemedText title={true} style={styles.title}>
           Register for an account
@@ -39,12 +39,12 @@ const Register = () => {
           secureTextEntry
         />
         <ThemedButton onPress={handleSubmit}>
-          <Text style={{ color: '#f2f2f2' }}>Login</Text>
+          <Text style={{ color: '#f2f2f2' }}>Register</Text>
         </ThemedButton>
 
         <Spacer height={100} />
 
-        <Link href='/login' replace>
+        <Link href='/Login' replace>
           <ThemedText style={{ textAlign: 'center' }}>
             Login instead
           </ThemedText>

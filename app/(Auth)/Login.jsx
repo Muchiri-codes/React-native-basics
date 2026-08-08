@@ -7,13 +7,18 @@ import { Colors } from '../../constants/colors'
 import ThemedButton from '../../components/ThemedButton'
 import ThemedTextInputs from '../../components/ThemedTextInputs'
 import { useState } from 'react'
+import { useUser } from '../../hooks/useUser'
 
 
 
 const Login = () => {
 const [email, setEmail] = useState('')
 const [password, setPassword] = useState ('')
+
+
+const {user} = useUser
   const handleSubmit = () => {
+    console.log('current user:', user)
     console.log('login form submitted', email, password)
   }
   return (
@@ -26,7 +31,7 @@ const [password, setPassword] = useState ('')
 
 
       <ThemedTextInputs
-        style={{width: '80%', marginBottom:20}}
+        style={{width: '80%', marginBottom:20, text:'#f2f2f2'}}
         placeholder='Email'
         keyboardType="email-address"
         onChangeText = {setEmail}
@@ -48,7 +53,7 @@ const [password, setPassword] = useState ('')
 
       <Spacer height={100} />
 
-      <Link href="/register" replace>
+      <Link href="/Register" replace>
         <ThemedText style={{ textAlign: "center" }}>
           Register instead
         </ThemedText>

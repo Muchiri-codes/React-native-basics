@@ -1,56 +1,74 @@
-import { StyleSheet } from 'react-native'
+import { Keyboard, StyleSheet, Text, TouchableWithoutFeedback } from 'react-native'
 import { Link } from 'expo-router'
-import ThemedView from "../components/ThemedView"
-import ThemedText from "../components/ThemedText"
-import ThemedLogo from "../components/ThemedLogo"
-import Spacer from "../components/Spacer"
-import { Colors } from '../constants/colors'
+import { useState } from 'react'
 
-const Home = () => {
+import ThemedView from '../components/ThemedView'
+import ThemedText from '../components/ThemedText'
+import Spacer from '../components/Spacer'
+import ThemedButton from '../components/ThemedButton'
+import ThemedTextInputs from '../components/ThemedTextInputs'
+
+const Register = () => {
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+
+  const handleSubmit = async () => {
+    console.log('register form submitted: ', email, password)
+  }
+
   return (
-    <ThemedView style={styles.container}>
-      <ThemedLogo />
-      <Spacer />
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+      <ThemedView style={styles.container}>
 
-      <ThemedText style={styles.title} title={true}>The Number 1</ThemedText>
+        <Spacer />
+        <ThemedText title={true} style={styles.title}>
+          Register an Account
+        </ThemedText>
 
-      <ThemedText style={{ marginTop: 10, marginBottom: 30 }}>
-        Reading List App
-      </ThemedText>
+        <Spacer />
+        <ThemedTextInputs
+          style={{ marginBottom: 20, width: "80%" }}
+          placeholder="Email"
+          value={email}
+          onChangeText={setEmail}
+          keyboardType="email-address"
+        />
 
-      <Link href="/login" style={styles.link}>
-        <ThemedText>Login</ThemedText>
-      </Link>
+        <ThemedTextInputs
+          style={{ marginBottom: 20, width: "80%" }}
+          placeholder="Password"
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+        />
 
-      <Link href="/register" style={styles.link}>
-        <ThemedText>Register</ThemedText>
-      </Link>
+        <ThemedButton onPress={handleSubmit}>
+          <Text style={{ color: '#f2f2f2' }}>Register</Text>
+        </ThemedButton>
 
-      <Link href="/profile" style={styles.link}>
-        <ThemedText>Profile</ThemedText>
-      </Link>
+        <Spacer height={100} />
+        <Link href="/Login" replace>
+          <ThemedText style={{ textAlign: "center" }}>
+            Login instead
+          </ThemedText>
+        </Link>
 
-    </ThemedView>
+      </ThemedView>
+    </TouchableWithoutFeedback>
   )
 }
 
-export default Home
+export default Register
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  img: {
-    marginVertical: 20
+    justifyContent: "center",
+    alignItems: "center"
   },
   title: {
-    fontWeight: 'bold',
+    textAlign: "center",
     fontSize: 18,
-  },
-  link: {
-    marginVertical: 10,
-    borderBottomWidth: 1
+    marginBottom: 30
   },
 })
