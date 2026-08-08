@@ -1,17 +1,20 @@
-import { StyleSheet, Pressable, Text } from 'react-native'
+import { StyleSheet, Pressable, Text, TextInput } from 'react-native'
 import ThemedView from '../../components/ThemedView'
 import ThemedText from '../../components/ThemedText'
 import Spacer from '../../components/Spacer'
 import { Link } from 'expo-router'
 import { Colors } from '../../constants/colors'
 import ThemedButton from '../../components/ThemedButton'
+import ThemedTextInputs from '../../components/ThemedTextInputs'
+import { useState } from 'react'
 
 
 
 const Login = () => {
-
+const [email, setEmail] = useState('')
+const [password, setPassword] = useState ('')
   const handleSubmit = () => {
-    console.log('login form submitted')
+    console.log('login form submitted', email, password)
   }
   return (
     <ThemedView style={styles.container}>
@@ -21,10 +24,30 @@ const Login = () => {
         Login to Your Account
       </ThemedText>
 
+
+      <ThemedTextInputs
+        style={{width: '80%', marginBottom:20}}
+        placeholder='Email'
+        keyboardType="email-address"
+        onChangeText = {setEmail}
+        value = {email}
+      />
+
+      <ThemedTextInputs 
+        style={{width:'80%', marginBottom:20}}
+        placeholder='Password'
+        onChangeText= {setPassword}
+        value={password}
+        secureTextEntry //changes it to dots for security
+      />
+
+
       <ThemedButton onPress={handleSubmit}>
         <Text style={{ color: '#f2f2f2' }}>Login</Text>
       </ThemedButton>
+
       <Spacer height={100} />
+
       <Link href="/register" replace>
         <ThemedText style={{ textAlign: "center" }}>
           Register instead
