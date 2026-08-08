@@ -13,7 +13,7 @@ const ThemedView = ({ style, safe = false, ...props }) => {
     />
   )
 //hook
-  const insets = useSafeAreInsets()
+  const insets = useSafeAreaInsets()
   return (
     <View
       style={[{
