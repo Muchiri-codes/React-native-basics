@@ -6,11 +6,14 @@ import { Link } from 'expo-router'
 import ThemedButton from '../../components/ThemedButton'
 import ThemedTextInputs from '../../components/ThemedTextInputs'
 import { useState } from 'react'
+import { useUser } from '../../hooks/useUser'
 
 
 const Register = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const {user} = useUser
+
   const handleSubmit = () => {
     console.log('Register form submitted...', email, password)
   }
