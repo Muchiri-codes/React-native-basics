@@ -2,7 +2,7 @@
   "expo": {
     "name": "native_app",
     "slug": "native_app",
-    "scheme":"nativeapp",
+    "scheme": "nativeapp",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
@@ -18,7 +18,8 @@
       "adaptiveIcon": {
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.shelves.native"
     },
     "web": {
       "favicon": "./assets/favicon.png"

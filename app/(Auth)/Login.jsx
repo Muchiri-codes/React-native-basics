@@ -16,10 +16,13 @@ const [email, setEmail] = useState('')
 const [password, setPassword] = useState ('')
 
 
-const {user} = useUser()
-  const handleSubmit = () => {
-    console.log('current user:', user)
-    console.log('login form submitted', email, password)
+const {login} = useUser()
+  const handleSubmit = async() => {
+    try{
+      await login (email, password)
+    }catch(error){
+      rconsole.log(error.message)
+    }
   }
   return (
     <ThemedView style={styles.container}>
